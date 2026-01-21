@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Village Notices</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body style="font-family:Arial;padding:15px;background:#f2f2f2">
+
+<h2>📢 Village News & Notices</h2>
+
+<div id="notice" style="background:white;padding:15px;border-radius:8px">
+Loading notice...
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCZHE8M0_bm9feDshNUGPR-Kw_qGrl37fQ",
+  authDomain: "nishan-notice.firebaseapp.com",
+  projectId: "nishan-notice",
+  storageBucket: "nishan-notice.firebasestorage.app",
+  messagingSenderId: "899904481240",
+  appId: "1:899904481240:web:043857bc122f9b00e6f4ad",
+  measurementId: "G-K2MYC1E7LH"
+};
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+db.collection("notices").doc("latest").onSnapshot(doc => {
+  if (doc.exists) {
+    document.getElementById("notice").innerText = doc.data().message;
+  }
+});
+</script>
+
+</body>
+</html>
